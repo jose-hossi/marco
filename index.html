@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>MJ-INK</title>
+</head>
+<body>
+  <div class="banner" id="banner">
+    <div class="banner-content">
+      <img src="img/logotipo.jfif" width="150px" style="border-radius: 50%;" alt="Imagem">
+      <h2>Bem-vindo à MJ-INK!</h2>
+      <p>Ofertas especiais em impressoras, cartuchos e manutenção.</p>
+    </div>
+  </div>
+  <header>
+    <a href="https://wa.me/244948472748" target="_blank"><button>Fale no WhatsApp</button></a>
+    <a href="mailto:mjink25@gmail.com" target="_blank"><button>Enviar Email</button></a>
+    <a href="produtos.html"><button>Ver Produtos</button></a>
+    <a href="serviços.html"><button>Ver Serviços</button></a>
+  </header>
+
+  <nav>
+    <a href="Inforprodutos">Inforprodutos</a>
+    <a href="Untitled-1.html">Impressoras</a>
+    <a href="Escritório e Papelaria.html">Escritório e Papelaria</a>
+    <a href="Cartucho.html">Cartucho</a>
+    <a href="manuntenção.html">Manutenção de impressora</a>
+    <a href="contato.html">Destaques</a>
+  </nav>
+
+  <div class="image-banner" id="image-banner">
+    <div class="slides">
+      <img src="img/342-3423738_logotipo-multicaixa-clipart.png" alt="Imagem">
+      <img src="img/342-3423738_logotipo-multicaixa-clipart.png" alt="Imagem">
+      <img src="img/342-3423738_logotipo-multicaixa-clipart.png" alt="Imagem">
+    </div>
+  </div>
+  </section>
+  
+
+  <div id="carrinho" class="carrinho-modal" style="display: none;">
+    <div class="carrinho-header">
+      <h3>🛒 Carrinho</h3>
+      <span id="fecharCarrinho" class="fechar-btn">×</span>
+    </div>
+    <div id="lista-carrinho" class="carrinho-itens"></div>
+    <div class="carrinho-resumo">
+      <div class="linha">
+        <span>Subtotal</span>
+        <span id="subtotal">0 Kz</span>
+      </div>
+      <div class="linha total">
+        <strong>Total</strong>
+        <strong id="total">0 Kz</strong>
+      </div>
+      <a href="https://wa.me/244948472748" target="_blank"><button class="finalizar">Finalizar Compra</button></button></a>
+      <button class="continuar" onclick="fecharCarrinho()">Continuar comprando</button>
+    </div>
+  </div>
+
+  <script>
+    let carrinho = [];
+   function adicionarAoCarrinho(nome, preco = 0, imagem = '') {
+      const existente = carrinho.find(p => p.nome === nome);
+      if (existente) {
+        existente.quantidade += 1;
+      } else {
+        carrinho.push({ nome, preco, quantidade: 1, imagem });
+      }
+      atualizarCarrinho();
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById('lista-carrinho');
+      lista.innerHTML = '';
+      let total = 0;
+      carrinho.forEach((item, index) => {
+        total += item.preco * item.quantidade;
+        const div = document.createElement('div');
+        div.className = 'item-carrinho';
+        div.innerHTML = `
+          <img src="${item.imagem}" alt="${item.nome}">
+          <div class="item-detalhes">
+            <strong>${item.nome}</strong><br>
+            <div class="quantidade">
+              <button onclick="alterarQtd(${index}, -1)">−</button>
+              ${item.quantidade}
+              <button onclick="alterarQtd(${index}, 1)">+</button>
+              <span class="item-preco">${(item.preco * item.quantidade).toLocaleString()} Kz</span>
+            </div>
+          </div>
+          <span class="remover" onclick="removerItem(${index})">🗑</span>
+        `;
+        lista.appendChild(div);
+      });
+
+      document.getElementById('subtotal').innerText = total.toLocaleString() + ' Kz';
+      document.getElementById('total').innerText = total.toLocaleString() + ' Kz';
+      document.getElementById('carrinho').style.display = 'block';
+      document.getElementById('contador-carrinho').innerText = carrinho.reduce((s, i) => s + i.quantidade, 0);
+
+      const botao = document.getElementById('finalizarWhatsApp');
+      if (carrinho.length > 0) {
+        let mensagem = "Olá! Quero finalizar a compra com os seguintes produtos:%0A";
+        carrinho.forEach(item => {
+          mensagem += `- ${item.nome} x${item.quantidade} (${(item.preco * item.quantidade).toLocaleString()} Kz)%0A`;
+        });
+        mensagem += `%0ATotal: ${total.toLocaleString()} Kz`;
+        botao.href = `https://wa.me/244948472748?text=${mensagem}`;
+        botao.style.display = 'block';
+      } else {
+        botao.style.display = 'none';
+      }
+    }
+
+    function alterarQtd(index, delta) {
+      carrinho[index].quantidade += delta;
+      if (carrinho[index].quantidade <= 0) {
+        carrinho.splice(index, 1);
+      }
+      atualizarCarrinho();
+    }
+
+    function removerItem(index) {
+      carrinho.splice(index, 1);
+      atualizarCarrinho();
+    }
+
+    function fecharCarrinho() {
+      document.getElementById('carrinho').style.display = 'none';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('fecharCarrinho').onclick = fecharCarrinho;
+    });
+  </script>
+
+   
+
+  <!-- Carrinho fixo no topo -->
+  <div id="carrinho-topo">
+    🛒 Itens no Carrinho: <span id="contador-carrinho">0</span>
+    <button onclick="verCarrinho()">Ver Carrinho</button>
+  </div>
+
+  <!-- Visualizar carrinho -->
+  <div id="carrinho" style="display: none;">
+    <h3>🛒 Carrinho de Compras</h3>
+    <ul id="lista-carrinho"></ul>
+    <button onclick="fecharCarrinho()">Fechar Carrinho</button>
+  </div>
+
+  <section id="produtos">
+  <h2>🛍 Produtos em Destaque</h2>
+  <div class="produtos-container">
+    <div class="produto">
+      <p><strong>Impressora Canon</strong></p>
+      <p class="preco">💰 115.000 Kz</p>
+      <img src="img/34c2a740-eff3-4a69-a119-46c820c125f8.jfif" alt="Imagem">
+      <button onclick="adicionarAoCarrinho('Impressora Canon', 115000,)">Adicionar ao Carrinho</button>
+    </div>
+    <div class="produto">
+      <p><strong>Cartucho HP</strong></p>
+      <p class="preco">💰 7.500 Kz</p>
+      <img src="img/cartucho.jpg" alt="Imagem">
+      <button onclick="adicionarAoCarrinho('Cartucho HP', 7500, )">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</section>
+
+<section id="serviços">
+  <h2>🛠 Serviços em Destaque</h2>
+    <div class="produtos-container">
+      <div class="produto">
+        <p><strong>Design Gráfico</strong></p>
+        <p class="preco">💰 31.930,00 Kz</p>
+        <img src="img/wifi.png" alt="Access Point">
+        <button onclick="adicionarAoCarrinho('Design Gráfico', 31930, 'img/wifi.png')">Adicionar ao Carrinho</button>
+      </div>
+    <div class="produto">
+      <p><strong>Criação de Site</strong></p>
+      <p class="preco">💰85.000 Kz</p>
+      <img src="img/site.jpg" alt="Imagem">
+      <button onclick="adicionarAoCarrinho('Criação de Site', 85000,)">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+  </div>
+    <div class="produto">
+      <p><strong>Criação de Site</strong></p>
+      <p class="preco">💰 85.000 Kz</p>
+      <img src="img/site.jpg" alt="Imagem">
+      <button onclick="adicionarAoCarrinho('Criação de Site')">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</section>
+<div id="carrinho" class="carrinho-modal" style="display: none;">
+    <div class="carrinho-header">
+      <h3>🛒 Carrinho</h3>
+      <span id="fecharCarrinho" class="fechar-btn">×</span>
+    </div>
+    <div id="lista-carrinho" class="carrinho-itens"></div>
+    <div class="carrinho-resumo">
+      <div class="linha">
+        <span>Subtotal</span>
+        <span id="subtotal">0 Kz</span>
+      </div>
+      <div class="linha total">
+        <strong>Total</strong>
+        <strong id="total">0 Kz</strong>
+      </div>
+      <a href="https://wa.me/244948472748" target="_blank"><button class="finalizar">Finalizar Compra</button></button></a>
+      <button class="continuar" onclick="fecharCarrinho()">Continuar comprando</button>
+    </div>
+  </div>
+
+
+  
+  <footer class="whatsapp-footer">
+    <div class="container">
+      <div class="col logo-download">
+        <img src="img/logotipo.jfif" alt="MJ​-INK" class="logo">
+      </div>
+      <div class="col">
+        <h4>Dúvidas</h4>
+        <ul>
+          <li><a href="Assistência Técnica.html">Assistência Técnica</a></li>
+          <li><a href="Fale.html">Fala Connosco</a></li>
+          <li><a href="Pós-Venda.html">Pós-venda</a></li>
+          <li><a href="Termos e Condições.html">Termos e Condições</a></li>
+          <li><a href="Formas de Pagamento.html">Formas de Pagamento</a></li>
+          <li><a href="Política de Troca.html">Política de Troca</a></li>
+          <li><a href="Política de Cookies.html">Política de Cookies</a></li>
+          <li><a href="Política de Dados.htm">Política de Dados</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Institucional</h4>
+        <ul>
+          <li><a href="Quem Somos.html">Quem Somos</a></li>
+          <li><a href="Loja.html">Loja</a></li>
+          <li><a href="A nossa marca.html">A nossa marca</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Suporte</h4>
+        <ul>
+          <li>Seg à Sex: 8h às 17h</li>
+          <li>Sábados: 8h às 15h</li>
+          <li></li><a href="https://wa.me/244948472748" target="_blank">948472748</a></li>
+          <li><a href="tel:+244954150979">954 150 979</a></li>
+          <li><a href="mailto:mjink25@gmail.com">📧 mjink25@gmail.com</a></li>
+        </ul>
+      </div>
+      <div class="col">
+        <h4>Formas de Pagamento</h4>
+        <p><img src="img/342-3423738_logotipo-multicaixa-clipart.png" width="20%"> MULTICAIXA</p>
+        <p><img src="img/express.png" width="20px"> Express</p>
+        <p><img src="img/bank-transfer-icon-vector-payment-collection-thin-line-outline-illustration-linear-symbol-use-web-mobile-apps-logo-166042002.jpg" width="15%"> Transferência bancária</p>
+      </div>
+    </div>
+    <div class="bottom-bar">
+      <p>© 2025 MJ​-Ink</p>
+      <a href="Termos e Politica de Privacidade.html" class="footer-link">Termos e Política de Privacidade</a>
+      <div class="social-icons">
+        <a href="#"><img src="img/youtube-icon.png" alt="YouTube" width="20"></a>
+        <a href="https://www.instagram.com/mjink17/"><img src="img/instagram-logo-3.png" alt="Instagram" width="20"></a>
+        <a href="https://www.facebook.com/people/Mj-Ink/61550233419898/"><img src="img/OIP.jpg" alt="Facebook" width="20"></a>
+      </div>
+      <button class="lang-btn">Português (Angola)</button>
+    </div>
+  </footer>
+  
+
+  
+</body>
+</html>
